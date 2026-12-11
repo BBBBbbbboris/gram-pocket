@@ -1,96 +1,330 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10131d">
-<title>GRAM Pocket — Demo</title>
-<style>
-:root{--bg:#0e111a;--panel:#171c29;--panel2:#202738;--text:#f4f6fb;--muted:#929bb0;--blue:#6d8cff;--cyan:#5ce1d2;--line:#2a3346;--green:#5ed6a1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#25365a 0,#111725 35%,var(--bg) 72%);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;padding:22px 17px 38px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#101522;font-weight:900;font-size:20px}.pill{font-size:11px;color:#ffd98a;background:#3a3020;border:1px solid #69522c;padding:6px 9px;border-radius:20px;font-weight:700}
-.card{background:linear-gradient(145deg,#202b43,#171d2b 72%);border:1px solid #34415c;border-radius:23px;padding:21px;box-shadow:0 18px 45px #0004}.eyebrow{font-size:12px;color:#aab5cb;letter-spacing:.5px}.balance{font-size:39px;font-weight:800;letter-spacing:-1.4px;margin:9px 0 3px}.unit{font-size:15px;color:#9eacc6;font-weight:650}.sub{font-size:12px;color:#a0abc0}.walletrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:15px;border-top:1px solid #ffffff18}.address{font-size:12px;color:#c6d0e4}.copy{border:0;background:#ffffff12;color:#dce6fa;border-radius:9px;padding:8px 11px;font-weight:700}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 22px}.action{border:0;border-radius:15px;padding:15px 12px;font-size:14px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(110deg,var(--blue),#8298ff);color:#0d1425}.secondary{background:#202a3d;color:#e9efff;border:1px solid #34415b}
-.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.section h2{font-size:16px;margin:0}.section span{font-size:12px;color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}.notice{display:flex;gap:11px;align-items:flex-start;color:#c1cadb;font-size:12px;line-height:1.5}.notice b{color:#fff}.noticeicon{flex:0 0 28px;height:28px;border-radius:9px;background:#3b3321;color:#ffd98a;display:grid;place-items:center}
-.tx{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0;padding-bottom:0}.txicon{width:37px;height:37px;border-radius:12px;background:#242f45;display:grid;place-items:center;font-size:16px}.txmain{flex:1}.txname{font-size:13px;font-weight:700}.txdate{font-size:11px;color:var(--muted);margin-top:3px}.amount{font-size:13px;font-weight:750}.plus{color:var(--green)}.minus{color:#ff9c9c}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:19px}.nav button{background:transparent;border:1px solid var(--line);border-radius:12px;color:#aeb9ce;padding:11px 5px;font-size:11px}
-.modalback{position:fixed;inset:0;background:#05070bd9;display:none;align-items:flex-end;justify-content:center;padding:15px;z-index:5}.modalback.show{display:flex}.modal{width:100%;max-width:450px;background:#171e2c;border:1px solid #36415a;border-radius:22px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal h3{margin:0;font-size:18px}.close{background:#2b3549;border:0;color:#fff;border-radius:9px;padding:7px 10px}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#aab5c9;margin-bottom:7px}.field input{width:100%;padding:13px;border-radius:12px;border:1px solid #39455e;background:#0f1521;color:white;font-size:15px;outline:none}.field input:focus{border-color:var(--blue)}.submit{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(110deg,var(--blue),var(--cyan));font-weight:800;color:#0d1425;margin-top:8px}.hint{font-size:11px;line-height:1.5;color:#929eb3;margin:10px 0 0}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#26364a;border:1px solid #50617c;color:white;padding:11px 15px;border-radius:12px;font-size:13px;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;color:#68748b;font-size:10px;margin-top:20px;line-height:1.6}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="GRAM Pocket — демонстрационный интерфейс цифрового кошелька.">
+  <title>GRAM Pocket</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0e111a; --panel:#171c29; --panel2:#202738; --text:#f4f6fb;
+      --muted:#929bb0; --blue:#6d8cff; --cyan:#5ce1d2; --line:#2a3346;
+      --green:#5ed6a1; --red:#ff9c9c; --gold:#ffd98a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 50% -10%,#25365a 0,#111725 35%,var(--bg) 72%);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+    button,input{font:inherit} button{cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .wrap{max-width:510px;margin:0 auto;padding:20px 16px calc(34px + env(safe-area-inset-bottom))}
+    .top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo{width:39px;height:39px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#101522;font-weight:950;font-size:21px;box-shadow:0 7px 24px #5ce1d233}
+    .pill{font-size:10px;color:var(--gold);background:#3a3020;border:1px solid #69522c;padding:6px 9px;border-radius:20px;font-weight:800;letter-spacing:.5px}
+    .card{background:linear-gradient(145deg,#202b43,#171d2b 72%);border:1px solid #34415c;border-radius:24px;padding:21px;box-shadow:0 18px 45px #0004}
+    .eyebrow{font-size:11px;color:#aab5cb;letter-spacing:.7px;font-weight:750}
+    .balance{font-size:clamp(34px,9vw,43px);font-weight:850;letter-spacing:-1.5px;margin:9px 0 3px;overflow-wrap:anywhere}
+    .unit{font-size:15px;color:#9eacc6;font-weight:700;letter-spacing:0}
+    .sub{font-size:12px;color:#a0abc0;line-height:1.5}
+    .walletrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid #ffffff18}
+    .address{font-size:12px;color:#d5def0;margin-top:4px;overflow-wrap:anywhere}
+    .copy{border:0;background:#ffffff12;color:#dce6fa;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:750;white-space:nowrap}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+    .action{border:0;border-radius:15px;padding:14px 10px;font-size:13px;font-weight:800;min-height:48px}
+    .primary{background:linear-gradient(110deg,var(--blue),#8298ff);color:#0d1425}
+    .secondary{background:#202a3d;color:#e9efff;border:1px solid #34415b}
+    .wide{grid-column:1/-1}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}
+    .notice{display:flex;gap:11px;align-items:flex-start;color:#c1cadb;font-size:12px;line-height:1.55}
+    .notice b{color:#fff}
+    .noticeicon{flex:0 0 28px;height:28px;border-radius:9px;background:#3b3321;color:var(--gold);display:grid;place-items:center;font-weight:900}
+    .section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 11px}
+    .section h2{font-size:16px;margin:0}
+    .section span{font-size:11px;color:var(--muted)}
+    .linkbtn{border:0;background:transparent;color:#aebdff;padding:3px;font-size:11px;font-weight:700}
+    .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:10px}
+    .search{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:#111725;color:var(--text);padding:11px 12px;font-size:12px}
+    .filter{border:1px solid var(--line);border-radius:12px;background:#202a3d;color:#dce6fa;padding:0 10px;font-size:11px}
+    .history{padding:4px 14px}
+    .tx{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:transparent;color:inherit;border-top:0;border-left:0;border-right:0}
+    .tx:last-child{border:0}
+    .txicon{width:37px;height:37px;flex:0 0 37px;border-radius:12px;background:#242f45;display:grid;place-items:center;font-size:16px}
+    .txmain{flex:1;min-width:0}
+    .txname{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .txdate{font-size:10px;color:var(--muted);margin-top:4px}
+    .amount{font-size:12px;font-weight:800;white-space:nowrap}
+    .plus{color:var(--green)}.minus{color:var(--red)}
+    .empty{padding:25px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+    .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}
+    .nav button{background:transparent;border:1px solid var(--line);border-radius:12px;color:#aeb9ce;padding:12px 5px;font-size:11px}
+    .nav button.active{background:#202a3d;color:#fff;border-color:#50617c}
+    footer{text-align:center;color:#68748b;font-size:10px;margin-top:20px;line-height:1.6}
+    .modalback{position:fixed;inset:0;background:#05070bd9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+    .modalback.show{display:flex}
+    .modal{width:100%;max-width:470px;max-height:90dvh;overflow:auto;background:#171e2c;border:1px solid #36415a;border-radius:22px;padding:19px;margin-bottom:env(safe-area-inset-bottom);box-shadow:0 20px 60px #0008}
+    .modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+    .modal h3{margin:0;font-size:17px}
+    .close{background:#2b3549;border:0;color:#fff;border-radius:9px;padding:7px 10px}
+    .field{display:block;margin:13px 0}
+    .field span{display:block;font-size:11px;color:#aab5c9;margin-bottom:7px}
+    .field input{width:100%;padding:12px;border-radius:12px;border:1px solid #39455e;background:#0f1521;color:#fff;font-size:14px;outline:none}
+    .field input:focus{border-color:var(--blue)}
+    .submit{width:100%;padding:13px;border:0;border-radius:13px;background:linear-gradient(110deg,var(--blue),var(--cyan));font-weight:850;color:#0d1425;margin-top:8px}
+    .hint{font-size:10px;line-height:1.55;color:#929eb3;margin:10px 0 0}
+    .detailgrid{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+    .detailgrid:last-child{border:0}.detailgrid span:first-child{color:var(--muted)}.detailgrid span:last-child{text-align:right;overflow-wrap:anywhere;max-width:230px}
+    .danger{background:#3a242c;color:#ffd9df;border:1px solid #65404a}
+    .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#26364a;border:1px solid #50617c;color:#fff;padding:11px 15px;border-radius:12px;font-size:12px;transition:.2s;z-index:10;max-width:calc(100% - 30px);text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .mutedline{height:1px;background:var(--line);margin:14px 0}
+    @media(min-width:520px){.wrap{padding-top:28px}.modalback{align-items:center}.modal{margin:0}}
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">G</div><div>GRAM Pocket</div></div>
-    <div class="pill">DEMO MODE</div>
-  </header>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">G</div><div>GRAM Pocket</div></div>
+      <div class="pill">DEMO MODE</div>
+    </header>
 
-  <section class="card">
-    <div class="eyebrow">ВАШ ДЕМО-БАЛАНС</div>
-    <div class="balance" id="balance">125.00 <span class="unit">GRAM</span></div>
-    <div class="sub">Это виртуальные единицы для тестирования интерфейса</div>
-    <div class="walletrow">
-      <div><div class="eyebrow">ДЕМО-АККАУНТ</div><div class="address">GP-USER-0001</div></div>
-      <button class="copy" onclick="copyId()">Копировать ID</button>
+    <section class="card" aria-label="Демо-баланс">
+      <div class="eyebrow">ВАШ ДЕМО-БАЛАНС</div>
+      <div class="balance" id="balance">125.00 <span class="unit">GRAM</span></div>
+      <div class="sub" id="welcome">Виртуальные единицы для тестирования интерфейса</div>
+      <div class="walletrow">
+        <div><div class="eyebrow">ДЕМО-АККАУНТ</div><div class="address" id="accountId">GP-USER-0001</div></div>
+        <button class="copy" id="copyIdBtn" type="button">Копировать ID</button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="action primary" type="button" data-action="deposit">＋ Пополнить</button>
+      <button class="action secondary" type="button" data-action="withdraw">↗ Вывести</button>
+      <button class="action secondary wide" type="button" data-action="transfer">⇄ Перевести (демо)</button>
     </div>
-  </section>
 
-  <div class="actions">
-    <button class="action primary" onclick="openModal('deposit')">＋ Пополнить</button>
-    <button class="action secondary" onclick="openModal('withdraw')">↗ Вывести</button>
-  </div>
+    <section class="panel notice" aria-label="Предупреждение">
+      <div class="noticeicon">!</div>
+      <div><b>Демонстрационный режим.</b> Все операции меняют только тестовый баланс в этом браузере. Перевод не зачисляет средства другому человеку, а блокчейн, реальные GRAM и кошельки не подключены.</div>
+    </section>
 
-  <div class="panel">
-    <div class="noticeicon">i</div>
-    <div class="notice"><div><b>Только демонстрация.</b> Пополнение и вывод изменяют исключительно локальный тестовый баланс в браузере. Реальные GRAM, кошельки и блокчейн не подключены.</div></div>
-  </div>
+    <div class="section"><h2>Последние операции</h2><button class="linkbtn" id="exportBtn" type="button">Экспорт CSV ↓</button></div>
+    <div class="tools">
+      <input class="search" id="searchInput" type="search" placeholder="Поиск по операции или адресу…" aria-label="Поиск операций">
+      <select class="filter" id="filterSelect" aria-label="Фильтр операций">
+        <option value="all">Все</option><option value="in">Входящие</option><option value="out">Исходящие</option>
+      </select>
+    </div>
+    <section class="panel history" id="history" aria-live="polite"></section>
 
-  <div class="section"><h2>Последние операции</h2><span id="txcount">2 операции</span></div>
-  <div class="panel" id="history">
-    <div class="tx"><div class="txicon">＋</div><div class="txmain"><div class="txname">Тестовое начисление</div><div class="txdate">Сегодня · 12:30</div></div><div class="amount plus">+100.00</div></div>
-    <div class="tx"><div class="txicon">↗</div><div class="txmain"><div class="txname">Тестовый перевод</div><div class="txdate">Сегодня · 12:42</div></div><div class="amount minus">−25.00</div></div>
-  </div>
+    <div class="section"><h2>Разделы</h2><span id="tgStatus">Веб-версия</span></div>
+    <nav class="nav" aria-label="Разделы приложения">
+      <button class="active" type="button" data-nav="history">◷ История</button>
+      <button type="button" data-nav="settings">⚙ Настройки</button>
+      <button type="button" data-nav="support">? Поддержка</button>
+    </nav>
+    <footer>GRAM Pocket · Telegram Mini App prototype<br>Не является кошельком и не принимает реальные средства.</footer>
+  </main>
 
-  <div class="section"><h2>Разделы</h2><span>Прототип</span></div>
-  <div class="nav">
-    <button onclick="toast('История операций уже показана выше')">◷ История</button>
-    <button onclick="toast('Настройки появятся в следующей версии')">⚙ Настройки</button>
-    <button onclick="toast('Поддержка пока демонстрационная')">? Поддержка</button>
+  <div class="modalback" id="modalback" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalhead"><h3 id="modalTitle">Демо-операция</h3><button class="close" id="closeModalBtn" type="button" aria-label="Закрыть">✕</button></div>
+      <div id="modalContent"></div>
+    </div>
   </div>
-  <footer>GRAM Pocket · Концепт Telegram Mini App<br>Не является кошельком и не принимает реальные средства.</footer>
-</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="modalback" id="modalback" onclick="backdropClose(event)">
-  <div class="modal">
-    <div class="modalhead"><h3 id="modaltitle">Пополнение</h3><button class="close" onclick="closeModal()">✕</button></div>
-    <label class="field"><span id="amountlabel">Сумма (виртуальные GRAM)</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="Например, 10"></label>
-    <label class="field" id="addressfield" style="display:none"><span>Адрес получателя (тестовый текст)</span><input id="address" type="text" placeholder="Введите тестовый адрес"></label>
-    <button class="submit" id="submitbtn" onclick="submitAction()">Подтвердить</button>
-    <p class="hint">Операция не отправляет транзакцию и не взаимодействует с блокчейном. Все изменения существуют только в этой демо-странице.</p>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-<script>
-let balance=125, mode='deposit', count=2;
-const $=id=>document.getElementById(id);
-function render(){ $('balance').innerHTML=balance.toFixed(2)+' <span class="unit">GRAM</span>'; $('txcount').textContent=count+' операции'; }
-function openModal(m){mode=m;$('modaltitle').textContent=m==='deposit'?'Демо-пополнение':'Демо-вывод';$('addressfield').style.display=m==='withdraw'?'block':'none';$('amount').value='';$('address').value='';$('modalback').classList.add('show');}
-function closeModal(){$('modalback').classList.remove('show')}
-function backdropClose(e){if(e.target===$('modalback'))closeModal()}
-function submitAction(){
- const n=Number($('amount').value);
- if(!Number.isFinite(n)||n<=0){toast('Введите корректную сумму');return}
- if(mode==='withdraw'&&$('address').value.trim().length<6){toast('Введите тестовый адрес');return}
- if(mode==='withdraw'&&n>balance){toast('Недостаточно виртуальных GRAM');return}
- balance+=mode==='deposit'?n:-n;count++;
- const row=document.createElement('div');row.className='tx';
- const date=new Date().toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
- row.innerHTML=`<div class="txicon">${mode==='deposit'?'＋':'↗'}</div><div class="txmain"><div class="txname">${mode==='deposit'?'Демо-пополнение':'Демо-вывод'}</div><div class="txdate">Только локально · ${date}</div></div><div class="amount ${mode==='deposit'?'plus':'minus'}">${mode==='deposit'?'+':'−'}${n.toFixed(2)}</div>`;
- $('history').prepend(row);render();closeModal();toast('Демо-операция выполнена');
-}
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function copyId(){if(navigator.clipboard){navigator.clipboard.writeText('GP-USER-0001').then(()=>toast('ID скопирован')).catch(()=>toast('Ваш ID: GP-USER-0001'))}else toast('Ваш ID: GP-USER-0001')}
-</script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    'use strict';
+    const STORAGE_KEY = 'gramPocketDemo_v2';
+    const INITIAL_STATE = {
+      accountId: 'GP-USER-0001', name: 'Пользователь', balance: 125,
+      transactions: [
+        {id:'GP-DEMO-0002',type:'in',title:'Тестовое начисление',amount:100,createdAt:'2026-12-11T10:30:00.000Z',note:'Стартовая демонстрационная операция',counterparty:'Система'},
+        {id:'GP-DEMO-0001',type:'out',title:'Тестовый перевод',amount:25,createdAt:'2026-12-11T10:42:00.000Z',note:'Стартовая демонстрационная операция',counterparty:'GP-USER-0002'}
+      ]
+    };
+    const $ = id => document.getElementById(id);
+    let state = loadState();
+    let activeModal = null;
+    let toastTimer = null;
+
+    function loadState(){
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if(!saved) return structuredCloneSafe(INITIAL_STATE);
+        const parsed = JSON.parse(saved);
+        if(!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.transactions) || !Number.isFinite(Number(parsed.balance))) throw new Error('Invalid saved state');
+        return { ...structuredCloneSafe(INITIAL_STATE), ...parsed, balance: roundMoney(Number(parsed.balance)) };
+      } catch(e) { return structuredCloneSafe(INITIAL_STATE); }
+    }
+    function structuredCloneSafe(value){ return JSON.parse(JSON.stringify(value)); }
+    function saveState(){
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch(e){ showToast('Не удалось сохранить данные в браузере'); }
+    }
+    function roundMoney(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+    function fmt(n){ return roundMoney(n).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function safeText(value){ return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+    function dateLabel(iso){
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? 'Дата не указана' : d.toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    }
+    function render(){
+      $('balance').innerHTML = `${fmt(state.balance)} <span class="unit">GRAM</span>`;
+      $('accountId').textContent = state.accountId;
+      $('welcome').textContent = state.name ? `Добро пожаловать, ${state.name}. Это виртуальные единицы для тестирования.` : 'Виртуальные единицы для тестирования интерфейса';
+      renderHistory();
+    }
+    function renderHistory(){
+      const query = $('searchInput').value.trim().toLowerCase();
+      const filter = $('filterSelect').value;
+      const filtered = state.transactions.filter(tx => {
+        const matchesType = filter === 'all' || tx.type === filter;
+        const haystack = `${tx.title} ${tx.id} ${tx.counterparty || ''} ${tx.note || ''}`.toLowerCase();
+        return matchesType && haystack.includes(query);
+      }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+      $('history').innerHTML = filtered.length ? filtered.map(tx => {
+        const incoming = tx.type === 'in';
+        const icon = incoming ? '＋' : '↗';
+        const sign = incoming ? '+' : '−';
+        return `<button class="tx" type="button" data-tx-id="${safeText(tx.id)}" aria-label="Открыть операцию ${safeText(tx.title)}">
+          <span class="txicon">${icon}</span>
+          <span class="txmain"><span class="txname">${safeText(tx.title)}</span><span class="txdate">${safeText(dateLabel(tx.createdAt))} · DEMO</span></span>
+          <span class="amount ${incoming?'plus':'minus'}">${sign}${fmt(tx.amount)}</span>
+        </button>`;
+      }).join('') : '<div class="empty">Операций не найдено.<br>Попробуйте изменить запрос или фильтр.</div>';
+    }
+    function showToast(message){
+      $('toast').textContent = message; $('toast').classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(()=>$('toast').classList.remove('show'),2300);
+    }
+    function openModal(title,html){
+      $('modalTitle').textContent = title; $('modalContent').innerHTML = html;
+      $('modalback').classList.add('show'); activeModal = title;
+      const first = $('modalContent').querySelector('input,button'); if(first) first.focus();
+    }
+    function closeModal(){ $('modalback').classList.remove('show'); activeModal = null; }
+    function openTransactionModal(id){
+      const tx = state.transactions.find(x=>x.id===id); if(!tx) return;
+      const incoming = tx.type==='in';
+      openModal('Детали операции', `
+        <div class="detailgrid"><span>Тип</span><span>${incoming?'Входящая':'Исходящая'} · DEMO</span></div>
+        <div class="detailgrid"><span>Сумма</span><span class="${incoming?'plus':'minus'}">${incoming?'+':'−'}${fmt(tx.amount)} GRAM</span></div>
+        <div class="detailgrid"><span>Дата</span><span>${safeText(dateLabel(tx.createdAt))}</span></div>
+        <div class="detailgrid"><span>ID операции</span><span>${safeText(tx.id)}</span></div>
+        <div class="detailgrid"><span>Контрагент</span><span>${safeText(tx.counterparty || '—')}</span></div>
+        <div class="detailgrid"><span>Примечание</span><span>${safeText(tx.note || '—')}</span></div>
+        <p class="hint">Это запись локального демонстрационного журнала. Она не подтверждает отправку или получение реальных средств.</p>
+        <button class="submit" type="button" id="detailCloseBtn">Закрыть</button>`);
+      $('detailCloseBtn').addEventListener('click',closeModal);
+    }
+    function operationForm(mode){
+      const config = {
+        deposit:{title:'Демо-пополнение',label:'Сумма виртуальных GRAM',placeholder:'Например, 10',button:'Начислить в демо'},
+        withdraw:{title:'Демо-вывод',label:'Сумма виртуальных GRAM',placeholder:'Например, 10',button:'Списать в демо'},
+        transfer:{title:'Демо-перевод',label:'Сумма виртуальных GRAM',placeholder:'Например, 10',button:'Создать демо-операцию'}
+      }[mode];
+      const recipientField = mode==='withdraw' || mode==='transfer' ? `<label class="field"><span>${mode==='transfer'?'ID получателя (тестовый)':'Тестовый адрес назначения'}</span><input id="recipient" type="text" maxlength="100" placeholder="Например, GP-USER-0002" autocomplete="off"></label>` : '';
+      openModal(config.title, `
+        <label class="field"><span>${config.label}</span><input id="amountInput" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="${config.placeholder}"></label>
+        ${recipientField}
+        <button class="submit" type="button" id="confirmOperationBtn">${config.button}</button>
+        <p class="hint">Операция изменит только локальный тестовый баланс. Другой пользователь не получит средства, а транзакция не будет отправлена в блокчейн.</p>`);
+      $('confirmOperationBtn').addEventListener('click',()=>submitOperation(mode));
+      $('amountInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitOperation(mode)});
+    }
+    function submitOperation(mode){
+      const raw = $('amountInput')?.value;
+      const amount = roundMoney(Number(raw));
+      if(!Number.isFinite(amount) || amount<=0 || amount>1000000){showToast('Введите сумму от 0.01 до 1 000 000');return;}
+      let recipient = '';
+      if(mode!=='deposit'){
+        recipient = $('recipient')?.value.trim() || '';
+        if(recipient.length<6){showToast('Введите корректный тестовый адрес или ID');return;}
+        if(mode==='transfer' && recipient===state.accountId){showToast('Нельзя указать собственный демо-ID');return;}
+      }
+      if(mode!=='deposit' && amount>state.balance){showToast('Недостаточно виртуальных GRAM');return;}
+      const incoming = mode==='deposit';
+      state.balance = roundMoney(state.balance + (incoming ? amount : -amount));
+      const type = incoming ? 'in' : 'out';
+      const title = mode==='deposit' ? 'Демо-пополнение' : mode==='withdraw' ? 'Демо-вывод' : 'Демо-перевод';
+      state.transactions.unshift({
+        id:'GP-DEMO-'+Date.now().toString(36).toUpperCase(), type, title, amount,
+        createdAt:new Date().toISOString(), counterparty:mode==='deposit'?'Система':recipient,
+        note:mode==='transfer'?'Локальная запись: получатель не зачислен': 'Изменение тестового баланса в браузере'
+      });
+      saveState(); render(); closeModal(); showToast('Демо-операция сохранена в истории');
+    }
+    function exportCSV(){
+      const rows = [['ID','Тип','Операция','Сумма GRAM','Дата','Контрагент','Примечание']];
+      state.transactions.forEach(tx=>rows.push([tx.id,tx.type==='in'?'Входящая':'Исходящая',tx.title,fmt(tx.amount),dateLabel(tx.createdAt),tx.counterparty||'',tx.note||'']));
+      const csv = '\uFEFF' + rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href=url; a.download='gram-pocket-demo-history.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('История экспортирована в CSV');
+    }
+    async function copyText(text){
+      try { await navigator.clipboard.writeText(text); showToast('Скопировано'); }
+      catch(e){ showToast('Не удалось скопировать: '+text); }
+    }
+    function openSettings(){
+      openModal('Настройки', `
+        <label class="field"><span>Имя в интерфейсе</span><input id="nameInput" type="text" maxlength="32" value="${safeText(state.name)}" placeholder="Ваше имя"></label>
+        <div class="detailgrid"><span>Демо-ID</span><span>${safeText(state.accountId)}</span></div>
+        <button class="submit" type="button" id="saveSettingsBtn">Сохранить настройки</button>
+        <div class="mutedline"></div>
+        <button class="submit danger" type="button" id="resetBtn">Сбросить демо-данные</button>
+        <p class="hint">Сброс восстановит исходный виртуальный баланс и тестовую историю на этом устройстве.</p>`);
+      $('saveSettingsBtn').addEventListener('click',()=>{
+        state.name = $('nameInput').value.trim().slice(0,32) || 'Пользователь'; saveState(); render(); closeModal(); showToast('Настройки сохранены');
+      });
+      $('resetBtn').addEventListener('click',()=>{
+        if(!confirm('Сбросить баланс и всю историю демо-операций?')) return;
+        state=structuredCloneSafe(INITIAL_STATE); saveState(); render(); closeModal(); showToast('Демо-данные сброшены');
+      });
+    }
+    function openSupport(){
+      openModal('Поддержка', `
+        <p class="sub">Это демонстрационная версия GRAM Pocket. Сейчас приложение работает без сервера и без блокчейна.</p>
+        <div class="detailgrid"><span>Сохранение</span><span>В браузере (localStorage)</span></div>
+        <div class="detailgrid"><span>Транзакции</span><span>Только тестовые записи</span></div>
+        <div class="detailgrid"><span>Telegram</span><span id="supportTg">Проверка…</span></div>
+        <p class="hint">Не вводите здесь seed-фразы, приватные ключи, пароли или настоящие адреса кошельков.</p>
+        <button class="submit" type="button" id="supportCloseBtn">Понятно</button>`);
+      $('supportTg').textContent = window.Telegram?.WebApp ? 'Открыто в Telegram Web App' : 'Обычный браузер';
+      $('supportCloseBtn').addEventListener('click',closeModal);
+    }
+    function initTelegram(){
+      const tg = window.Telegram?.WebApp;
+      if(!tg) return;
+      try {
+        tg.ready(); tg.expand();
+        $('tgStatus').textContent='Telegram Mini App';
+        const firstName = tg.initDataUnsafe?.user?.first_name;
+        if(firstName && state.name==='Пользователь') { state.name=firstName.slice(0,32); saveState(); }
+      } catch(e) { $('tgStatus').textContent='Веб-версия'; }
+    }
+
+    document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>operationForm(btn.dataset.action)));
+    document.querySelectorAll('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===btn));
+      if(btn.dataset.nav==='settings') openSettings();
+      else if(btn.dataset.nav==='support') openSupport();
+      else { $('history').scrollIntoView({behavior:'smooth',block:'center'}); showToast('Открыта история операций'); }
+    }));
+    $('history').addEventListener('click',e=>{const btn=e.target.closest('[data-tx-id]');if(btn)openTransactionModal(btn.dataset.txId)});
+    $('searchInput').addEventListener('input',renderHistory);
+    $('filterSelect').addEventListener('change',renderHistory);
+    $('exportBtn').addEventListener('click',exportCSV);
+    $('copyIdBtn').addEventListener('click',()=>copyText(state.accountId));
+    $('closeModalBtn').addEventListener('click',closeModal);
+    $('modalback').addEventListener('click',e=>{if(e.target===$('modalback'))closeModal()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && activeModal)closeModal()});
+    initTelegram(); render();
+  </script>
 </body>
 </html>
